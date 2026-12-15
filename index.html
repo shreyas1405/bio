@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Shreyas Satish</title>
+<meta name="claude:search" content="Interactive 3D personal bio and portfolio of Shreyas Satish, a final-year computer science student in Bengaluru. Visitors scroll down a realistic 3D street from morning to night; each building is a job, project, café, college or skill, and hovering over people and objects shows facts. Serif headings, warm paper panels, lifelike city scene with a metro train and traffic.">
+<meta name="description" content="Shreyas Satish: final-year computer science student in Bengaluru, open to tech roles that aren’t mainly coding. Take a walk down the street.">
+<meta name="theme-color" content="#93c9ee">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;1,6..72,400&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Kannada:wght@700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@700&text=%E0%A4%A8%E0%A4%AE%E0%A4%B8%E0%A5%8D%E0%A4%A4%E0%A5%87&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@700&text=%E3%81%93%E3%82%93%E3%81%AB%E3%81%A1%E3%81%AF&display=swap">
+<link rel="stylesheet" href="assets/css/style.css">
+<link rel="icon" href="assets/images/icon.svg" type="image/svg+xml">
+<meta property="og:title" content="Shreyas Satish">
+<meta property="og:description" content="Final-year computer science student in Bengaluru, open to tech roles that aren’t mainly coding. Take a walk down the street.">
+<meta property="og:image" content="https://raw.githubusercontent.com/shreyas1405/bio/main/assets/images/preview.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<script type="importmap">{"imports":{"three":"./assets/vendor/three/three.module.min.js","three/addons/":"./assets/vendor/three/addons/"}}</script>
+<script type="module" src="assets/js/main.js"></script>
+</head>
+<body>
+<div id="sky" aria-hidden="true"></div>
+<canvas id="street" aria-hidden="true"></canvas>
+<nav aria-label="Stops on the street"><a href="#now">Work</a><a href="#cafe">Café</a><a href="#safesoc">SafeSOC</a><a href="#projects">Projects</a><a href="#skills">Skills</a><a href="#college">College</a><a href="#hello">Languages</a><a href="#contact">Contact</a></nav>
+
+<main>
+<header class="open" data-x="12" data-day="0">
+  <h1>Shreyas Satish</h1>
+  <p>I’m a final-year computer science student in Bengaluru. I’ve worked on factory security, scam detection and a café’s marketing, and this street is my life so far.</p>
+  <a class="chip" href="#now" id="cue">Hover over anyone, or scroll to walk</a>
+</header>
+
+<section class="stop" id="now" data-me="2.3" data-x="0" data-day=".1"><div class="panel">
+  <h2>I keep factory machines safe</h2>
+  <p class="who">Cybersecurity intern at Synod Group of Companies, since November 2026</p>
+  <ul class="facts">
+    <li><b>Programmed a Delta PLC</b>It’s the small industrial computer that runs machinery. I tested it and set up its network too.</li>
+    <li><b>Helped build a main control panel</b>For an Amazon renewable-energy project.</li>
+    <li><b>Wrote eight engineering documents</b>Instrumentation, electrical and operator-screen papers for a Tata project.</li>
+    <li><b>Planning an ERC-20 token</b>The design of the token, and the setup of the US company behind it. Nothing has launched yet.</li>
+  </ul>
+</div></section>
+
+<section class="stop" id="cafe" data-x="13" data-day=".22"><div class="panel">
+  <h2>I run the online side of a café</h2>
+  <p class="who">Freelance for Herbs n Olives, Rajarajeshwari Nagar</p>
+  <p>It’s a vegetarian reading café with a wood-fired oven, and it had no public outreach before. I look after its website, branding and social media, and send customers news of new dishes and launches.</p>
+  <p>I’ve sold its house-made ice cream as well.</p>
+  <p><a href="https://herbsnolives.com">Visit herbsnolives.com</a></p>
+</div></section>
+
+<section class="stop" id="fraud" data-x="24.5" data-day=".34"><div class="panel">
+  <h2>I built a tool that spots phone scams</h2>
+  <p class="who">Software development intern at Sensorspine, July to September 2026</p>
+  <p>The prototype watches UPI payments, call data and messages together. If a scam call is followed by a transfer, it connects the two and explains the alert in plain language.</p>
+  <ul class="facts">
+    <li><b>Seven linked attack patterns</b>Across payments, calls and messages.</li>
+    <li><b>Under 5 milliseconds per cross-check</b>The target was 500.</li>
+    <li><b>Made with</b>Python, FastAPI, Redis, Docker and a CI pipeline.</li>
+  </ul>
+</div></section>
+
+<section class="stop" id="safesoc" data-me="2.5" data-x="36" data-day=".46"><div class="panel">
+  <h2>SafeSOC watches over small businesses</h2>
+  <p class="who">Final-year project, team of four. Patent filed, and I’m a named inventor</p>
+  <p>Security tools like Wazuh and AWS raise thousands of raw alerts. SafeSOC turns them into a short list of incidents that a small business can act on.</p>
+  <ul class="facts">
+    <li><b>What I worked on</b>The React front end, its API connections, and the PostgreSQL and Redis data layer.</li>
+    <li><b>What I tested and wrote</b>Features and SQL injection defences, plus most of the documentation and patent paperwork.</li>
+  </ul>
+  <p><a href="https://github.com/safe-soc/SafeSoc">See SafeSOC on GitHub</a></p>
+</div></section>
+
+<section class="stop" id="projects" data-me="4.9" data-x="48.5" data-day=".58"><div class="panel">
+  <h2>Eight more things in the window</h2>
+  <p class="who">Open one to take it off the shelf</p>
+  <div class="shop">
+    <details name="p" open><summary>Insurance claims builder</summary><div><p>A low-code prototype from a college case study on Zurich Insurance. You drag the steps of a claim onto a canvas and join them up, and a person approves what the automatic checks find. Solo, in Python, FastAPI and JavaScript.</p><p><a href="https://github.com/shreyas1405/low_code-no_code">Code on GitHub</a></p></div></details>
+    <details name="p"><summary>Snapdragon Creative Suite</summary><div><p>My solo entry for the Snapdragon AI challenge. It recognises what’s in a picture and redraws it in another style, from modern to vintage or fully painted. Made in Python.</p></div></details>
+    <details name="p"><summary>Text analyzer</summary><div><p>Reads ten texts of 150 to 250 words, sends them to the Gemini API and returns one summary. I built it live during a job interview round.</p><p><a href="https://github.com/shreyas1405/text_analy_app">Code on GitHub</a></p></div></details>
+    <details name="p"><summary>Secure small-office network</summary><div><p>An office split into two networks, with rules that let traffic pass one way only. I tested it with a broken link too, and wrote a ping and traceroute tool that took more than 150 measurements.</p><p><a href="https://github.com/shreyas1405/secure-small-office-monitoring">Code on GitHub</a></p></div></details>
+    <details name="p"><summary>Host and service monitor</summary><div><p>Keeps checking that servers are up, logs delays and lost packets, and avoids sending the same alert twice. Python and Docker.</p><p><a href="https://github.com/shreyas1405/host-monitor">Code on GitHub</a></p></div></details>
+    <details name="p"><summary>CPS Online Clipboard</summary><div><p>Paste text, an image or a file on one device and open it on another with a six-character code. Everything expires after 24 hours. Python and Flask.</p><p><a href="https://cps-online-clipboard.onrender.com/">Open the clipboard</a></p></div></details>
+    <details name="p"><summary>Password generator</summary><div><p>Makes passwords of 8 to 128 characters and shows how long each would take to crack under three kinds of attack. Java and Docker.</p><p><a href="https://github.com/shreyas1405/password-generator-java">Code on GitHub</a></p></div></details>
+    <details name="p"><summary>AI training at Internforte</summary><div><p>A ten-week project-based program I started in 2023 and finished in August 2024. I trained seven kinds of model, including one that sorts tissue scans into benign and malignant.</p></div></details>
+  </div>
+</div></section>
+
+<section class="stop" id="skills" data-x="61.5" data-day=".68"><div class="panel">
+  <h2>My skills are on the wall</h2>
+  <h3>Security and networks</h3>
+  <ul class="skills"><li>OT security</li><li>PLCs</li><li>VLANs</li><li>Access control lists</li><li>SQL injection testing</li><li>Monitoring</li><li>Kali Linux</li></ul>
+  <h3>Software and data</h3>
+  <ul class="skills"><li>Python</li><li>FastAPI</li><li>Flask</li><li>React</li><li>JavaScript</li><li>Java</li><li>PostgreSQL</li><li>Redis</li><li>Docker</li><li>CI pipelines</li><li>scikit-learn</li><li>Keras</li></ul>
+  <h3>People and planning</h3>
+  <ul class="skills"><li>Project planning</li><li>Documentation</li><li>Client work</li><li>Branding</li><li>Social media</li><li>Sales</li></ul>
+  <h3>Learning now</h3>
+  <ul class="skills"><li>AWS</li><li>Kubernetes</li><li>Terraform</li><li>Identity and access management</li><li>SIEM tools</li></ul>
+</div></section>
+
+<section class="stop" id="college" data-x="76.5" data-day=".79"><div class="panel">
+  <h2>My last year of college</h2>
+  <p class="who">SJB Institute of Technology, Bengaluru</p>
+  <dl>
+    <div><dt>2027</dt><dd><b>B.E. in Computer Science and Engineering</b>CGPA 7.8 out of 10 so far. Before that, RV PU College.</dd></div>
+    <div><dt>947</dt><dd><b>Azure AI Fundamentals, AI-900</b>Scored out of 1,000 in February 2026.</dd></div>
+    <div><dt>40+</dt><dd><b>Google Cloud Skills Boost badges</b>Including networking, security operations and Vertex AI.</dd></div>
+    <div><dt>Cisco</dt><dd><b>Networking Academy courses</b>Cybersecurity, networking basics, Packet Tracer and IoT.</dd></div>
+    <div><dt>Online</dt><dd><b>Stanford courses</b>Introduction to IoT, and the Advanced Cybersecurity Program preview.</dd></div>
+    <div><dt>Next</dt><dd><b>ISC2 Certified in Cybersecurity</b>In progress.</dd></div>
+    <div><dt>Clubs</dt><dd><b>College cybersecurity club</b>I was also the college Google Cloud group’s top performer for one year.</dd></div>
+  </dl>
+</div></section>
+
+<section class="stop" id="hello" data-x="92" data-day=".9"><div class="panel">
+  <h2>Five ways to say hello</h2>
+  <p class="who">Pick a language and someone at the bus stop will greet you</p>
+  <ul class="tongues">
+    <li><button type="button" aria-pressed="false">English<span>Native level</span></button></li>
+    <li><button type="button" aria-pressed="false">Kannada<span>Native level</span></button></li>
+    <li><button type="button" aria-pressed="false">Hindi<span>Native level</span></button></li>
+    <li><button type="button" aria-pressed="false">French<span>Intermediate, two years of study</span></button></li>
+    <li><button type="button" aria-pressed="false">Japanese<span>Beginner</span></button></li>
+  </ul>
+</div></section>
+
+<section class="open last" id="contact" data-x="105" data-day="1">
+  <h2>I graduate in 2027 and I’m looking for my next team</h2>
+  <p>I’m open to any tech role that isn’t mainly coding: product, projects, business analysis, cloud, security, IT operations or working with clients. I’m happy to move cities or work night shifts.</p>
+  <a class="mail" href="mailto:shreyas1405@gmail.com">shreyas1405@gmail.com</a>
+  <div class="acts"><button type="button" class="chip" id="copy">Copy email</button><a class="chip" href="https://www.linkedin.com/in/shreyas-satish-80ba65241/">LinkedIn</a><a class="chip" href="https://github.com/shreyas1405">GitHub</a></div>
+</section>
+</main>
+<div id="tip" aria-hidden="true"><b></b><span></span></div>
+
+</body>
+</html>

@@ -1,0 +1,12 @@
+# Render reads this file when you choose New > Blueprint.
+# Keep it next to index.html, at the top level of the GitHub repo.
+services:
+  - type: web
+    runtime: static
+    name: shreyas-satish
+    buildCommand: mkdir -p public && cp -r index.html assets public/
+    staticPublishPath: ./public
+# Own domain: delete the # at the start of the last two lines and put your domain in.
+# Render adds the www version by itself.
+#    domains:
+#      - yourdomain.com
