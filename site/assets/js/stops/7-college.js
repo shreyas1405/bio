@@ -13,7 +13,7 @@ chunk(()=>{
   cyl(X,8.72,.96,.42,.06,'steel#8a6a3a',.42,32,SIDE);cyl(X,8.72,.99,.37,.05,'paint#fbf7ea',.37,32,SIDE);box(X,8.74,1.03,.03,.28,.015,'rubber#14100f');box(X+.09,8.74,1.03,.2,.03,.015,'rubber#14100f');
   cyl(X+6.9,0,2.6,.24,.35,st,.2,18);cyl(X+6.9,.3,2.6,.05,6.6,'steel#d3d3cf',.035,12);ball(X+6.9,6.95,2.6,.07,'car#d9a233');
   for(const s of[-1,1])box(X-5.6+s*1.1,.1,2.1,.08,2.4,.08,'wood#5b3a28');box(X-5.6,.95,2.1,2.4,1.45,.08,'wood#5b3a28');box(X-5.6,2.48,2.15,2.6,.06,.4,'wood#5b3a28');
-  for(const s of[-1,1])for(let i=0;i<9;i++)bush(X+s*(3.2+i*.55),.35,.35,.26);tree(X+9.3,1.6,1,FLAME)});
+  for(const s of[-1,1])for(let i=0;i<9;i++)bush(X+s*(3.2+i*.55),.35,.35,.26);tree(X+9.4,-3,1,FLAME)});
 lamp(X-3.9);
 board(X,5.62,1.77,5,.42,sign('#ece0cc','#7c3a28','700 .29px Figtree','SJB Institute of Technology'),{px:220});
 // the flag, rippling

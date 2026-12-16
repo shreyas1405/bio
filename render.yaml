@@ -1,11 +1,10 @@
-# Render reads this file when you choose New > Blueprint.
-# Keep it next to index.html, at the top level of the GitHub repo.
+# Render reads this file when you choose New > Blueprint. A static site made by hand needs the
+# same two settings: build command empty, publish directory "site".
 services:
   - type: web
     runtime: static
     name: shreyas-satish
-    buildCommand: mkdir -p public && cp -r index.html assets public/
-    staticPublishPath: ./public
+    staticPublishPath: ./site
 # Own domain: delete the # at the start of the last two lines and put your domain in.
 # Render adds the www version by itself.
 #    domains:

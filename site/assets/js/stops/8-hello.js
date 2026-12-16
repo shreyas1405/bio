@@ -15,4 +15,4 @@ const lv=['Native level','Native level','Native level','Intermediate, after two 
 say.forEach(([s,f],i)=>{const g=person(X+[-4.4,-2.5,1.3,3.1,4.9][i],2.4+(i%2)*.35,{...who[i],ry:(i-2)*-.12});tell(g,nm[i],lv[i]);
   const b=board(0,2.42,.1,1.62,.78,(c,w,h)=>{c.shadowColor='rgba(20,14,12,.3)';c.shadowBlur=10;c.shadowOffsetY=4;c.fillStyle='#fffaf6';c.beginPath();c.roundRect(.06,.04,w-.12,.5,.14);c.moveTo(w/2-.1,.53);c.lineTo(w/2,.7);c.lineTo(w/2+.1,.53);c.fill();c.shadowColor='transparent';c.fillStyle='#2a211f';let z=.32;c.font=`700 ${z}px "${f}"`;z=Math.min(z,z*(w-.4)/c.measureText(s).width);c.font=`700 ${z}px "${f}"`;c.fillText(s,w/2,.31)},{glow:1,px:240,parent:g});g.userData.bubble=b;greeters.push(g)});
 moving.push(t=>greeters.forEach((g,i)=>{const b=g.userData.bubble,k=1+(g.userData.wave>0?.45:0);b.scale.setScalar(lerp(b.scale.x,k,.15));b.position.y=2.3+(calm.matches?0:Math.sin(t*1.8+i)*.02)+(b.scale.x-1)*.4}));
-listen.greet=i=>greeters[i].userData.wave=2.2;lamp(X-5.6);lamp(X+6);
+listen.greet=i=>greeters[i].userData.wave=2.2;lamp(X-6.6);lamp(X+6.2);

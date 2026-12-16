@@ -13,7 +13,7 @@ chunk(()=>{
   // scooter
   const sx=X-2.7,z=2.95,q='car#2f5f80';for(const s of[-.55,.55]){put(new T.TorusGeometry(.19,.06,12,26),'rubber#17171a',sx+s,.37,z);cyl(sx+s,.34,z,.14,.06,'steel#b9bec3',.14,18,SIDE)}
   loft([[-.75,.06,.05,.66],[-.6,.17,.14,.62],[-.2,.19,.16,.6],[.02,.08,.15,.46],[.3,.05,.15,.4],[.38,.1,.15,.45]],q,{lie:1,x:sx,z});beam([sx+.36,.45,z],[sx+.55,1.02,z],.1,q,.07);loft([[-.68,.05,.1,.82],[-.3,.06,.13,.83],[.04,.04,.1,.82]],'rubber#2a1f1c',{lie:1,x:sx,z});beam([sx+.55,1.02,z],[sx+.53,1.12,z],.05,'rubber#1b1b1d');beam([sx+.5,1.12,z-.3],[sx+.5,1.12,z+.3],.018,'rubber#1b1b1d');ball(sx+.62,1.02,z,.075,'gloss#e6e3dc');for(const s of[-1,1]){beam([sx+.5,1.12,z+s*.2],[sx+.46,1.32,z+s*.26],.008,'steel#8b8e90');ball(sx+.46,1.34,z+s*.27,.045,'gloss#2a3238')}
-  tree(X-6,2.1,1.15,FLAME,2.6);tree(X+7.2,1.6,1);palm(X-7.6,-3,7.5)});
+  tree(X-5.3,1.2,.85,FLAME,2.6);tree(X+7.2,1.6,1);palm(X-7.6,-3,7.5)});
 lamp(X+5.6);
-board(X+.2,2.66,.17,1.1,.36,sign('#eaddc6','#7c3a28','700 .26px "Noto Sans Kannada"','ಮನೆ'));
+board(X+.2,2.74,1.33,1.2,.4,sign('#23463f','#fff3dc','700 .26px "Noto Sans Kannada"','ಮನೆ'));
 fact(X+2.6,0,3.1,.9,1.8,1,'Letterbox','Write to shreyas1405@gmail.com.');fact(X,0,-.5,4,5.4,1.6,'Home, for now','I’m happy to move cities for the right team.');

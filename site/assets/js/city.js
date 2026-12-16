@@ -4,8 +4,8 @@ import {win,tank,ac,pipe,tree} from './pieces.js';
 
 /* ---------- ground: cut into lengths so only the visible part is drawn ---------- */
 for(let s=-60;s<170;s+=23)chunk(()=>{const m=s+11.5;
-  box(m,-.4,2.1,23,.52,5.4,'paving#b7aa9d');box(m,-.4,4.95,23,.5,.3,'concrete#c9c0b4');for(let i=0;i<10;i++)box(s+1.15+i*2.3,-.02,5.115,1.14,.13,.03,i%2?'paint#26272b':'paint#e3b53a');
-  box(m,-.5,30,23,.5,50,'asphalt#55535a');box(m,-.6,-24,23,.6,48,'concrete#8f8a74');box(m,-.1,5.4,23,.105,.5,'concrete#7d7a78');
+  box(m,-.4,2.1,23.2,.52,5.4,'paving#b7aa9d');box(m,-.4,4.95,23.2,.5,.3,'concrete#c9c0b4');for(let i=0;i<10;i++)box(s+1.15+i*2.3,-.02,5.115,1.14,.13,.03,i%2?'paint#26272b':'paint#e3b53a');
+  box(m,-.5,30,23.2,.5,50,'asphalt#55535a');box(m,-.6,-24,23.2,.6,48,'concrete#8f8a74');box(m,-.1,5.4,23.2,.105,.5,'concrete#7d7a78');
   for(let i=0;i<5;i++)box(s+2+i*4.6,-.005,9.2,2.2,.012,.15,'paint#ddd6c8');box(m,-.005,5.95,23,.012,.1,'paint#d6cfc0');
   cyl(m-4,-.005,7.6,.42,.014,'steel#4a4a4e',.42,24);for(let i=0;i<5;i++)box(m+4,0,5.3+i*.07,.5,.012,.03,'dark#1a1a1c')});
 chunk(()=>{for(let i=0;i<9;i++)box(19.3,-.004,6.4+i*.85,2.6,.013,.45,'paint#e6e0d3')});
@@ -15,9 +15,13 @@ for(let part=0;part<4;part++)chunk(()=>{for(let i=part*17;i<part*17+17;i++){cons
   if(tall){box(x,h,z,w*.5,1.6,2,'concrete#a39a94');cyl(x,h+1.6,z,.05,3,'steel#8b8e90',.03,6)}else{box(x+R(-1,1),h+.3,z,1.2,1.1,1.4,'plaster#c2b6aa');cyl(x-w/4,h+.3,z,.5,.95,'rubber#23262b',.45,12)}}});
 chunk(()=>{for(let x=-40;x<140;x+=9.5)tree(x+R(-2,2),-17-R(0,3),1.9,undefined,2.6,.28)});
 
+// Trees on our side of the road. You never see them, only the shade their leaves throw on the street.
+const unseen=new T.MeshBasicMaterial({colorWrite:false,depthWrite:false});
+for(const x of[-5.5,20,35,52,74,100]){const m=model(()=>tree(x,10.5,2.5,undefined,2.6,.45));m.material=unseen;m.receiveShadow=false;m.userData.ghost=1;scene.add(m)}
+
 /* ---------- metro line ---------- */
 const DECK=9.1;
-for(let s=-78;s<182;s+=26)chunk(()=>{const m=s+13;box(m,DECK-.75,-12,26,.5,4.4,'concrete#b9b2aa');box(m,DECK-1.5,-12,26,.8,2.4,'concrete#aea79f');for(const z of[-9.8,-14.2])box(m,DECK-.5,z,26,.95,.16,'concrete#c9c2b9');
+for(let s=-78;s<182;s+=26)chunk(()=>{const m=s+13;box(m,DECK-.75,-12,26.2,.5,4.4,'concrete#b9b2aa');box(m,DECK-1.5,-12,26.2,.8,2.4,'concrete#aea79f');for(const z of[-9.8,-14.2])box(m,DECK-.5,z,26.2,.95,.16,'concrete#c9c2b9');
   box(m,DECK-.4,-9.7,26,.1,.05,'paint#7b4fa0');for(const z of[-10.5,-11.7,-12.4,-13.6])box(m,DECK-.25,z,26,.1,.07,'steel#9a9a9c');
   for(let i=0;i<2;i++){const x=s+6.5+i*13;loft([[0,.85,.75],[DECK-3,.8,.7],[DECK-2,1,1.3],[DECK-1.45,1.05,2]],'concrete#b3aca3',{x,z:-12,sq:.5});cyl(x,DECK+.4,-9.75,.04,2.6,'steel#8b8e90',.03,6);box(x,DECK+2.95,-9.95,.1,.07,.5,'glow#ffe2b0')}});
 
@@ -25,8 +29,8 @@ for(let s=-78;s<182;s+=26)chunk(()=>{const m=s+13;box(m,DECK-.75,-12,26,.5,4.4,'
 const L=8.4,train=()=>{const g=new T.Group();for(let i=0;i<6;i++){const nose=i===0?-1:i===5?1:0,c=model(()=>{const a=-L/2+.12,b=L/2-.12,ring=(x,k=1,q=0)=>[x,1.28*k,1.25*(1-(1-k)*.5),1.75-q];
     loft([...(nose<0?[ring(a-.9,.62,.42),ring(a-.55,.82,.2),ring(a+.2,.97,.03),ring(a+.9)]:[ring(a)]),...(nose>0?[ring(b-.9),ring(b-.2,.97,.03),ring(b+.55,.82,.2),ring(b+.9,.62,.42)]:[ring(b)])],'paint#c9ccd1',{lie:1,sq:.42,seg:28});box(0,.2,0,L-1,.5,1.9,'rubber#26282c');
     for(const s of[-1,1]){box(0,.95,s*1.235,L-.4,.34,.05,'paint#6f3f9a');box(0,1.34,s*1.24,L-.4,.05,.05,'paint#e6e3ea');box(0,2.62,s*1.16,L-.6,.1,.1,'paint#6f3f9a');
-      for(let k=0;k<4;k++){box(-3.05+k*2.03,1.62,s*1.245,1.18,.82,.05,'gloss#1b232c');box(-3.05+k*2.03,1.68,s*1.262,1.06,.7,.03,'glow#59626b')}
-      for(let k=0;k<3;k++){const x=-2.03+k*2.03;for(const d of[-.36,.36]){box(x+d,.62,s*1.25,.66,1.95,.04,'steel#b6bac0');box(x+d,1.62,s*1.275,.4,.75,.03,'gloss#1b232c')}}}
+      for(const[x,w]of[[-3.78,.62],[-1.35,1.3],[1.35,1.3],[3.78,.62]]){box(x,1.5,s*1.245,w,.92,.05,'rubber#15181c');box(x,1.56,s*1.262,w-.12,.8,.03,'cabin#ffe9c4')}
+      for(let k=0;k<3;k++){const x=-2.7+k*2.7;box(x,.6,s*1.235,1.3,2.04,.05,'rubber#3a3f46');for(const d of[-.305,.305]){box(x+d,.64,s*1.25,.57,1.94,.05,'paint#b9bdc4');box(x+d,1.5,s*1.278,.34,.86,.02,'cabin#ffe9c4');box(x+d,.95,s*1.277,.57,.34,.01,'paint#6f3f9a')}}}
     for(const x of[-2.7,2.7])for(const d of[-.5,.5])for(const s of[-1,1])cyl(x+d,.16,s*.72,.3,.12,'steel#55585c',.3,16,[Math.PI/2,0,0]);
     for(let k=0;k<2;k++)box(-1.9+k*3.8,3,0,2.1,.28,1.5,'paint#a9adb2');
     if(nose){const x=nose*(L/2+.5);box(x,1.75,0,.5,.8,1.65,'gloss#12161b',[0,0,nose*.3]);for(const s of[-1,1])box(nose*(L/2+.6),1.02,s*.72,.3,.14,.3,nose>0?'glow#fff3dc':'glow#e0301e')}

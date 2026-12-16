@@ -9,7 +9,7 @@ export const lamps=[];               // [x, y, z] of every street lamp
 export const signs=[];               // sign materials that light up at dusk
 export const calm=matchMedia('(prefers-reduced-motion:reduce)');
 // Shared by every shader. glow is 0 by day and 1 at night.
-export const U={glow:{value:0},time:{value:0},grain:{value:null}};
+export const U={glow:{value:0},time:{value:0},grain:{value:null},top:{value:new T.Color()},low:{value:new T.Color()}};
 
 let seed=7;
 export const R=(a=0,b=1)=>{seed=(seed*16807)%2147483647;return a+(seed/2147483647)*(b-a)};
@@ -24,28 +24,31 @@ U.grain.value=(()=>{const N=256,d=new Uint8Array(N*N*4),grids={};
 /* ---------- materials ----------
    A colour is written "kind#rrggbb", for example "brick#b5553c". No kind means plaster.
    All kinds live in one shader, so a whole building is a single draw call. */
-const KIND={plaster:0,brick:1,wood:2,paint:3,steel:4,concrete:5,paving:6,asphalt:7,cloth:8,skin:9,gloss:10,leaf:11,tile:12,rubber:13,facade:14,glow:15,shutter:16,car:17,dark:18};
+const KIND={plaster:0,brick:1,wood:2,paint:3,steel:4,concrete:5,paving:6,asphalt:7,cloth:8,skin:9,gloss:10,leaf:11,tile:12,rubber:13,facade:14,glow:15,shutter:16,car:17,dark:18,cabin:19};
 const HEAD=`
 varying vec3 vP;varying vec3 vNo;varying float vKind;uniform float uGlow;uniform sampler2D uGrain;
 float hash(vec2 p){return fract(sin(dot(p,vec2(12.9898,78.233)))*43758.5453);}
-float pRough=.9,pMetal=0.,pBump=0.;vec3 pEmit=vec3(0.);
+float pRough=.9,pMetal=0.,pBump=0.;vec3 pEmit=vec3(0.),pTilt=vec3(0.);
 void surface(inout vec3 c){
   int k=int(vKind+.5);vec3 a=abs(vNo);bool up=a.y>.6;
   vec2 q=up?vP.xz:(a.x>a.z?vP.zy:vP.xy);
   float f1=texture2D(uGrain,q*.8).r,f2=texture2D(uGrain,q*.11+.37).g,st=texture2D(uGrain,vec2(q.x*.16,q.y*.035)).g,gr=texture2D(uGrain,vec2(q.x*2.6,q.y*.22)).r;
   vec2 w=fwidth(q);float aa=max(w.x,w.y),far=1.-smoothstep(.02,.09,aa);
+  // fine roughness: the slope of the grain, turned into a tilt of the surface
+  vec2 sl=(vec2(texture2D(uGrain,q*.8+vec2(.006,0.)).r,texture2D(uGrain,q*.8+vec2(0.,.006)).r)-f1)*133.*far;
+  float fold=texture2D(uGrain,vec2(q.x*1.1+q.y*.35,q.y*.42)).g,amp=0.;
   // rain streaks and splashed feet, for anything that stands outside
   float wear=up?1.:mix(.9,1.03,smoothstep(.2,.7,st))*mix(.74,1.,smoothstep(-.1,1.,vP.y+f2*.5));
-  if(k==0){c*=(.86+.24*f2)*wear*(.94+.12*f1);pBump=f1*.018;pRough=.94;}
-  else if(k==1){float bh=.15,bw=.46,row=floor(q.y/bh),xx=q.x/bw+.5*mod(row,2.);vec2 f=vec2(fract(xx)*bw,fract(q.y/bh)*bh);float e=min(min(f.x,bw-f.x),min(f.y,bh-f.y)),m=smoothstep(.004,.012+aa,e),h=hash(vec2(floor(xx),row));
-    vec3 b=c*(.74+.46*h)*(.88+.24*f1);c=mix(mix(c,vec3(.62,.55,.48),.6),b,mix(.72,m,far))*wear;pBump=(m*.02+f1*.01)*far;pRough=.9;}
-  else if(k==2){c*=.7+.6*gr;pBump=gr*.008;pRough=.62;}
+  if(k==0){c*=(.86+.24*f2)*wear*(.95+.1*f1);amp=.0035;pRough=.94;}
+  else if(k==1){float bh=.1,bw=.31,row=floor(q.y/bh),xx=q.x/bw+.5*mod(row,2.);vec2 f=vec2(fract(xx)*bw,fract(q.y/bh)*bh);float e=min(min(f.x,bw-f.x),min(f.y,bh-f.y)),m=smoothstep(.002,.007+aa,e),h=hash(vec2(floor(xx),row));
+    vec3 b=c*(.66+.5*h)*(.86+.28*f1)*mix(vec3(1.),vec3(.82,.8,.95),step(.86,h));c=mix(mix(c*.8,vec3(.36,.31,.27),.7),b,mix(.8,m,far))*(.82+.3*f2)*wear;pBump=m*.006*far;amp=.003;pRough=.9;}
+  else if(k==2){c*=.7+.6*gr;pBump=gr*.004;pRough=.62;}
   else if(k==3){c*=(.92+.14*f2);pRough=.42+.2*f2;}
   else if(k==4){c*=(.85+.25*gr);pRough=.28+.3*f2;pMetal=.85;}
-  else if(k==5){c*=(.78+.34*f2)*(.9+.2*f1)*wear;pBump=f1*.014;pRough=.96;}
-  else if(k==6){vec2 s=vec2(.62,.62),t=q/s;vec2 g=abs(fract(t)-.5);float e=.5-max(g.x,g.y),m=smoothstep(.008,.026+aa,e),h=hash(floor(t));c*=mix(1.,m*.42+.58,far)*(.86+.2*h)*(.84+.3*f2);pBump=(m*.014+f1*.006)*far;pRough=.82+.12*f1;}
-  else if(k==7){float g=texture2D(uGrain,q*2.3).r;c*=(.74+.5*g)*(.72+.5*f2);float lane=abs(fract(vP.z/4.1+.22)-.5);c*=1.-.16*smoothstep(.28,.16,abs(lane-.22));pBump=g*.016;pRough=.8+.16*g-.22*f2;}
-  else if(k==8){c*=.84+.3*f2;pBump=f2*.02;pRough=1.;}
+  else if(k==5){c*=(.78+.34*f2)*(.92+.16*f1)*wear;amp=.003;pRough=.96;}
+  else if(k==6){vec2 s=vec2(.62,.62),t=q/s;vec2 g=abs(fract(t)-.5);float e=.5-max(g.x,g.y),m=smoothstep(.008,.026+aa,e),h=hash(floor(t));c*=mix(1.,m*.36+.64,far)*(.84+.2*h)*(.8+.36*f2)*(.95+.1*f1);pBump=m*.006*far;amp=.002;pRough=.82+.12*f1;}
+  else if(k==7){float g=texture2D(uGrain,q*2.3).r;c*=(.74+.5*g)*(.72+.5*f2);float lane=abs(fract(vP.z/4.1+.22)-.5);c*=1.-.16*smoothstep(.28,.16,abs(lane-.22));amp=.005;pRough=.8+.16*g-.26*f2;}
+  else if(k==8){c*=.74+.5*fold;pBump=fold*.03;pRough=.95;}
   else if(k==9){c*=.95+.1*f2;pRough=.55;}
   else if(k==10){pRough=.14;}
   else if(k==11){c*=.82+.36*f2;pRough=.62;}
@@ -56,31 +59,37 @@ void surface(inout vec3 c){
   else if(k==15){pEmit=c*(.12+2.6*uGlow);pRough=.3;}
   else if(k==16){float s=fract(q.y/.16);c*=(.62+.5*smoothstep(0.,.5,s)*smoothstep(1.,.6,s))*(.85+.25*f2);pBump=sin(s*6.283)*.012*far;pRough=.5;pMetal=.35;}
   else if(k==17){pRough=.2+.05*f2;pMetal=.3;}
+  else if(k==19){pEmit=c*uGlow*(.42+.3*f2);c=vec3(.025,.035,.045);pRough=.12;}
   else{pRough=.95;}
+  pTilt=amp*(up?vec3(sl.x,0.,sl.y):a.x>a.z?vec3(0.,sl.y,sl.x):vec3(sl,0.));
 }`;
-const teach=(m,body,frag)=>{m.onBeforeCompile=s=>{Object.assign(s.uniforms,{uGlow:U.glow,uTime:U.time,uGrain:U.grain});
+const teach=(m,body,frag)=>{m.onBeforeCompile=s=>{Object.assign(s.uniforms,{uGlow:U.glow,uTime:U.time,uGrain:U.grain,uTop:U.top,uLow:U.low});
   s.vertexShader=s.vertexShader.replace('#include <common>','#include <common>\n'+body.head).replace('#include <begin_vertex>','#include <begin_vertex>\n'+body.main);
   s.fragmentShader=s.fragmentShader.replace('#include <common>','#include <common>\n'+frag.head);for(const[a,b]of frag.swap)s.fragmentShader=s.fragmentShader.replace(a,b)};return m};
 export const matter=teach(new T.MeshStandardMaterial({vertexColors:true}),
   {head:'attribute float kind;varying vec3 vP;varying vec3 vNo;varying float vKind;uniform float uTime;',
    main:'vP=position;vNo=normal;vKind=kind;if(kind>10.5&&kind<11.5){float sw=sin(uTime*1.3+position.x*.8+position.y*.6)*.018*position.y;transformed.x+=sw*.35+sin(uTime*3.1+position.x*9.+position.z*7.)*.012;}'},
   {head:HEAD,swap:[['#include <color_fragment>','#include <color_fragment>\nsurface(diffuseColor.rgb);'],['#include <roughnessmap_fragment>','float roughnessFactor=pRough;'],['#include <metalnessmap_fragment>','float metalnessFactor=pMetal;'],
-   ['#include <normal_fragment_maps>',`{vec3 dx=dFdx(-vViewPosition),dy=dFdy(-vViewPosition);float hx=clamp(dFdx(pBump),-.02,.02),hy=clamp(dFdy(pBump),-.02,.02);vec3 r1=cross(dy,normal),r2=cross(normal,dx);float det=dot(dx,r1);normal=normalize(abs(det)*normal-sign(det)*(hx*r1+hy*r2)*.7);}`],
+   ['#include <normal_fragment_maps>',`{vec3 dx=dFdx(-vViewPosition),dy=dFdy(-vViewPosition);float hx=clamp(dFdx(pBump),-.02,.02),hy=clamp(dFdy(pBump),-.02,.02);vec3 r1=cross(dy,normal),r2=cross(normal,dx);float det=dot(dx,r1);normal=normalize(abs(det)*normal-sign(det)*(hx*r1+hy*r2)*.7);normal=normalize(normal-mat3(viewMatrix)*pTilt);}`],
    ['#include <emissivemap_fragment>','totalEmissiveRadiance+=pEmit;']]});
 // Window glass. Behind each pane the shader draws a small room with walls, a lamp and curtains, so you can look in.
-export const paneMat=teach(new T.MeshStandardMaterial({color:0xffffff,roughness:.06,envMapIntensity:1.5}),
-  {head:'attribute vec4 room;attribute vec2 who;varying vec4 vRoom;varying vec2 vWho;varying vec3 vP;',main:'vRoom=room;vWho=who;vP=position;'},
-  {head:`varying vec4 vRoom;varying vec2 vWho;varying vec3 vP;uniform float uGlow;float h1(float n){return fract(sin(n*91.7)*4375.5);}`,
+export const paneMat=teach(new T.MeshStandardMaterial({color:0xffffff,roughness:.3,envMapIntensity:.6}),
+  {head:'attribute vec4 room;attribute vec2 who;flat varying vec4 vRoom;flat varying vec2 vWho;varying vec3 vP;',main:'vRoom=room;vWho=who;vP=position;'},
+  {head:`flat varying vec4 vRoom;flat varying vec2 vWho;varying vec3 vP;uniform float uGlow;uniform vec3 uTop,uLow;float h1(float n){return fract(sin(n*91.7)*4375.5);}`,
    swap:[['#include <color_fragment>',`
    vec3 rd=normalize(vP-cameraPosition);vec3 lo=vec3(vRoom.x-vRoom.z*.5-.5,vRoom.y-.75,vP.z-2.3),hi=vec3(vRoom.x+vRoom.z*.5+.5,vRoom.y+vRoom.w+.45,vP.z);
    vec3 t3=(mix(lo,hi,step(0.,rd))-vP)/rd;float tt=min(t3.x,min(t3.y,t3.z));vec3 hit=vP+rd*tt;float s=vWho.x;
    vec3 wall=mix(vec3(.78,.62,.45),mix(vec3(.55,.66,.62),vec3(.74,.5,.42),h1(s+3.)),h1(s));vec3 room=wall;
-   if(tt==t3.y)room=rd.y>0.?vec3(.82,.78,.7):vec3(.34,.22,.14);
-   else if(tt==t3.x)room=wall*.72;
+   if(t3.y<t3.x&&t3.y<t3.z)room=rd.y>0.?vec3(.82,.78,.7):vec3(.34,.22,.14);
+   else if(t3.x<t3.z)room=wall*.72;
    else{vec2 p=(hit.xy-vec2(vRoom.x,lo.y))/vec2(1.,1.);float off=(h1(s+1.)-.5)*.8;if(abs(p.x-off)<.34&&abs(p.y-1.65)<.24)room=mix(vec3(.9,.86,.78),vec3(.25,.4,.48),step(abs(p.x-off),.28)*step(abs(p.y-1.65),.18));if(p.y<.95&&abs(p.x+off)<.75)room=mix(vec3(.3,.2,.18),vec3(.2,.3,.34),h1(s+2.));}
    vec3 bulb=vec3(vRoom.x,hi.y-.25,vP.z-1.2);float li=1.35/(1.+1.6*dot(hit-bulb,hit-bulb));room*=.25+li;
    float u=(vP.x-vRoom.x)/vRoom.z,cw=.5-(.1+.16*h1(s+5.));float cur=step(cw,abs(u))*step(vRoom.z,2.2)*step(.3,h1(s+7.));vec3 cloth=mix(vec3(.86,.8,.7),vec3(.7,.42,.34),step(.6,h1(s+8.)))*(.72+.28*sin(u*vRoom.z*46.));room=mix(room,cloth*(.45+li*.3),cur);
-   vec3 pGlass=room*(.1+vWho.y*(.12+1.25*uGlow))*mix(vec3(1.),vec3(1.12,.86,.56),uGlow);diffuseColor.rgb=room*.16;`],['#include <emissivemap_fragment>','totalEmissiveRadiance+=pGlass;']]});
+   vec3 pGlass=room*(.1+vWho.y*(.12+1.25*uGlow))*mix(vec3(1.),vec3(1.12,.86,.56),uGlow);
+   // what the glass reflects: sky, and the roofs across the road
+   vec3 rf=vec3(rd.x+(h1(s+9.)-.5)*.05,rd.y+(h1(s+11.)-.5)*.05,-rd.z);float az=rf.x/rf.z*7.+vP.x*.22,roof=.03+.1*h1(floor(az))+.05*h1(floor(az*2.3)+4.);
+   vec3 seen=mix(mix(uLow,uTop,.35)*vec3(.34,.35,.38),mix(uLow,uTop,clamp(rf.y*2.4,0.,1.)),smoothstep(-.006,.006,rf.y-roof));
+   pGlass=pGlass*.85+seen*(.2+.8*pow(1.-abs(rd.z),3.));diffuseColor.rgb=room*.12;`],['#include <emissivemap_fragment>','totalEmissiveRadiance+=pGlass;']]});
 
 /* ---------- collecting shapes into meshes ---------- */
 export const sack=()=>({p:[],n:[],c:[],k:[],i:[],b:[]});

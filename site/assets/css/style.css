@@ -12,7 +12,7 @@ body{margin:0;overflow-x:clip;background:var(--sky-low);color:var(--ink);font:17
 h1,h2,h3,p,ul,dl,dd{margin:0;padding:0}
 ul{list-style:none}
 h1,h2{font-family:var(--serif);font-weight:300;letter-spacing:-.025em;line-height:1.02;overflow-wrap:break-word;text-wrap:balance}
-h1{font-size:clamp(54px,9vw,140px);line-height:.92}
+h1{font-size:clamp(54px,min(9vw,14svh),140px);line-height:.92}
 h2{font-size:clamp(34px,3.6vw,50px)}
 h3{font:600 17px/1.4 var(--sans)}
 a{color:inherit;text-underline-offset:.2em;text-decoration-thickness:1px}
@@ -34,8 +34,8 @@ nav a[aria-current]{background:var(--ink);color:var(--white)}
 
 main{position:relative;z-index:2;pointer-events:none}
 main a,main button,main summary,.panel{pointer-events:auto}
-.open{min-height:100svh;display:flex;flex-direction:column;align-items:center;text-align:center;padding:clamp(88px,12vh,128px) 20px 24px;color:var(--over)}
-.open p{max-width:33em;margin-top:20px;font-size:clamp(17px,1.4vw,20px);line-height:1.45;text-wrap:balance}
+.open{min-height:100svh;display:flex;flex-direction:column;align-items:center;text-align:center;padding:clamp(86px,12vh,128px) 20px 24px;color:var(--over)}
+.open p{max-width:33em;margin-top:min(20px,2.2svh);font-size:clamp(17px,min(1.4vw,2.6svh),20px);line-height:1.45;text-wrap:balance}
 .chip{display:inline-flex;align-items:center;min-height:44px;margin-top:20px;padding:0 20px;border-radius:10px;background:var(--ink);color:var(--white);font-weight:600;font-size:15px;text-decoration:none}
 .chip:hover{background:var(--brick);color:var(--white)}
 

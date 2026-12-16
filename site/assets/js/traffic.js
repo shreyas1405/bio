@@ -42,7 +42,7 @@ const auto=()=>{const g=new T.Group();g.add(model(()=>{const gr='car#2e7d3f',yl=
   g.userData.wheels=[wheel(g,1.02,.02,.24,.12),wheel(g,-.68,.52,.24,.14),wheel(g,-.68,-.52,.24,.14)];halo(2.5,.03,0,3.2,1.8,0xfff0cf,.5,g,1);return g};
 
 const bus=()=>{const g=new T.Group();g.add(model(()=>{loft([[-4.2,1.18,1.14,1.72],[-4.1,1.28,1.22,1.74],[3.95,1.28,1.22,1.74],[4.15,1.18,1.16,1.7]],'car#2a62a6',{lie:1,sq:.3,seg:40});
-    for(const s of[-1,1]){box(0,1.5,s*1.2,7.7,.98,.06,'gloss#141a20');for(let i=0;i<7;i++)box(-3.6+i*1.2,1.5,s*1.225,.05,.98,.03,'rubber#0e1013');for(let i=0;i<6;i++)box(-3+i*1.2,1.6,s*1.232,1.02,.78,.015,'glow#5c564a');box(0,1.1,s*1.225,7.9,.1,.03,'paint#e8e6df');box(0,.78,s*1.225,7.9,.05,.03,'paint#e8e6df');
+    for(const s of[-1,1]){box(0,1.5,s*1.2,7.7,.98,.06,'gloss#141a20');for(let i=0;i<7;i++)box(-3.6+i*1.2,1.5,s*1.225,.05,.98,.03,'rubber#0e1013');for(let i=0;i<6;i++)box(-3+i*1.2,1.6,s*1.232,1.02,.78,.015,'cabin#ffdcae');box(0,1.1,s*1.225,7.9,.1,.03,'paint#e8e6df');box(0,.78,s*1.225,7.9,.05,.03,'paint#e8e6df');
       for(const x of[-2.5,2.6])cyl(x,.47,s*1.2,.56,.06,'rubber#141518',.56,30,SIDE)}
     box(4.16,1.35,0,.06,1.15,2.05,'gloss#141a20');box(0,2.98,0,5,.24,1.6,'paint#c9cdd1');for(const s of[-1,1]){box(4.14,.72,s*.85,.1,.16,.34,'glow#fff3da');box(-4.2,1,s*.95,.06,.4,.16,'glow#b3150c');beam([4.15,2.5,s*1.1],[4.4,2.2,s*1.25],.03,'rubber#141518');box(4.42,1.95,s*1.27,.06,.36,.2,'rubber#141518')}}));
   for(const s of[-1,1])board(0,2.7,s*1.25,2.4,.3,(c,w,h)=>{c.fillStyle='#120d08';c.fillRect(0,0,w,h);c.fillStyle='#ffb02e';c.font='700 .2px "Noto Sans Kannada",Figtree';c.fillText('ಮೆಜೆಸ್ಟಿಕ್  Majestic',w/2,h/2+.02)},{glow:1,parent:g,ry:s>0?0:Math.PI});

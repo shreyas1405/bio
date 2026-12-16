@@ -5,7 +5,8 @@ import {person} from '../people.js';
 const X=13,c='plaster#dba653',w='wood#5b3a28',SIDE=[Math.PI/2,0,0];
 chunk(()=>{
   box(X,0,-3,10,6.2,6,c);box(X,0,.04,10.06,.45,.14,'concrete#8d8478');box(X,6.2,-3,10.5,.16,6.5,'concrete#d9cbb4');for(let i=0;i<16;i++)box(X-4.8+i*.64,5.95,.2,.14,.24,.36,w);
-  for(let i=0;i<9;i++)box(X,6.38+i*.17,.1-i*.5,10.4,.07,.8,'tile#a84f34',[.35,0,0]);box(X,6.3,-3.4,9.8,1.2,4.6,'tile#9a4830');
+  // clay tiles, one by one
+  for(let i=0;i<8;i++){box(X,6.3+i*.17,.02-i*.46,10.4,.05,.62,'plaster#7d3a26',[.35,0,0]);for(let k=0;k<43;k++)put(new T.CylinderGeometry(.135,.12,.56,8,1,true,-1.6,3.2).rotateX(-Math.PI/2),'plaster#'+['a84f34','9c452d','b3593b','93402b'][Math.floor(R(0,3.99))],X-5.04+k*.24,6.36+i*.17,.06-i*.46,[.35,0,0])}box(X,7.62,-3.7,10.4,.16,.3,'plaster#8d3f2a');
   for(let i=0;i<4;i++){const x=X-3.6+i*2.4;win(x,3.95,1.15,1.45,w);for(const s of[-1,1]){box(x+s*.86,3.9,.12,.46,1.55,.06,'wood#3f6a48');for(let k=0;k<9;k++)box(x+s*.86,3.98+k*.16,.16,.38,.05,.03,'wood#4f7d58',[.5,0,0])}
     box(x,3.5,.36,1.4,.24,.32,'wood#74482e');for(let k=0;k<5;k++)bush(x-.55+k*.27,3.8,.38,.2);for(let k=0;k<5;k++)ball(x-.5+k*.25,3.9+R(0,.1),.52,.035,k%2?'cloth#d8443c':'cloth#f0c040')}
   // shop window with real shelves of books
@@ -26,7 +27,7 @@ chunk(()=>{
   box(X+1.95,.12,2.9,.62,.95,.05,'wood#4a2f20',[-.16,0,0]);tree(X+7,2.2,.85)});
 lamp(X-6.2);
 board(X,3.78,2.08,5.5,.66,sign('#4a2f20','#f8e6c4','italic 400 .54px Newsreader','Herbs n Olives'));
-board(X+1.95,.64,2.94,.52,.74,(g,a,b)=>{g.fillStyle='#22282a';g.fillRect(0,0,a,b);g.fillStyle='#f3ead6';g.font='italic 400 .12px Newsreader';['Wood-fired','oven','& books'].forEach((s,i)=>g.fillText(s,a/2,.18+i*.18))},{px:300}).rotation.x=-.16;
+board(X+1.95,.64,2.94,.52,.74,(g,a,b)=>{g.fillStyle='#22282a';g.fillRect(0,0,a,b);g.fillStyle='#f3ead6';g.font='italic 400 .1px Newsreader';['Wood-fired','oven','& books'].forEach((s,i)=>g.fillText(s,a/2,.18+i*.18))},{px:300}).rotation.x=-.16;
 const smoke=Array.from({length:7},()=>{const m=new T.Mesh(new T.SphereGeometry(.4,14,10),new T.MeshStandardMaterial({color:0xf0ece8,transparent:true,depthWrite:false,roughness:1}));m.userData.ghost=1;scene.add(m);return m});
 moving.push(t=>smoke.forEach((m,i)=>{const u=(t*.09+i/7)%1;m.position.set(X+3.8+u*u*2.2+Math.sin(u*7+i)*.12,9.3+u*2.6,-3);m.scale.setScalar(.4+u*1.7);m.material.opacity=.2*(1-u)*Math.min(1,u*6)}));
 const sit=person(X-4.48,2.5,{top:'#7d5a90',legs:'#34373f',ry:1.57,long:1,pose:{3:[-.5,0,.12],4:[-.5,0,-.12],5:[-1.25,0,.3],6:[-1.25,0,-.3],7:[-1.5,0,0],8:[-1.5,0,0],9:[1.5,0,0],10:[1.5,0,0]},extra:()=>{for(const s of[-1,1])box(s*.1,1.16,.36,.19,.26,.02,'paint#f4ecdc',[-.7,s*.25,0]);box(0,1.145,.35,.4,.28,.012,'cloth#a83a2c',[-.7,0,0])}});sit.position.y=-.27;

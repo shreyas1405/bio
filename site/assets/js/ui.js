@@ -23,7 +23,7 @@ export const place=()=>{const p=scrollY+innerHeight*.5;let i=0;while(i<stops.len
 
 const mix=(a,b,t)=>{const A=parseInt(a.slice(1),16),B=parseInt(b.slice(1),16);let o=0;for(const s of[16,8,0])o|=Math.round(lerp(A>>s&255,B>>s&255,t))<<s;return'#'+o.toString(16).padStart(6,'0')};
 // time, sky top, sky near the horizon, sunlight colour, sun strength, sky light strength, window glow
-const DAY=[[0,'#5fa8e6','#d3e6f0','#fff1d8',3.3,.95,0],[.34,'#5a9fe0','#d5e6ee','#fff3e0',3.5,.95,0],[.58,'#7da9d4','#f3dcbd','#ffd9a0',3.4,.85,.08],[.72,'#7f8cc0','#f6b487','#ffa860',3.1,.75,.42],[.82,'#5a5796','#e98a70','#ff8552',1.9,.72,.8],[.91,'#262a5c','#94587c','#b48ad0',.8,1.05,1],[1,'#0c0f2e','#343263','#8fa2ee',.6,.85,1]];
+const DAY=[[0,'#5fa8e6','#d3e6f0','#fff1d8',3.3,.95,0],[.34,'#5a9fe0','#d5e6ee','#fff3e0',3.5,.95,0],[.58,'#7da9d4','#f3dcbd','#ffd9a0',3.4,.85,.08],[.72,'#7d90bd','#f2c3a0','#ffb878',2.9,.8,.4],[.82,'#56608f','#dd9a84','#ff9c6c',1.8,.85,.8],[.91,'#232b54','#75597f','#a99ad0',.8,1.15,1],[1,'#0c0f2e','#343263','#8fa2ee',.6,.85,1]];
 export const daylight=t=>{let i=1;while(i<DAY.length-1&&t>DAY[i][0])i++;const a=DAY[i-1],b=DAY[i],u=clamp((t-a[0])/(b[0]-a[0]),0,1);return a.map((v,k)=>typeof v==='string'?mix(v,b[k],u):lerp(v,b[k],u))};
 let painted='',here=-1;
 export const paint=d=>{const k=d[1]+d[2];if(k===painted)return;painted=k;root.setProperty('--sky-top',d[1]);root.setProperty('--sky-low',d[2]);$('meta[name=theme-color]').content=d[1]};
